@@ -1,0 +1,15 @@
+/* ======================================================= */
+/* Archivo: main.css - Archivo de importación modular */
+/* ======================================================= */
+
+/* 1. Base y Variables */
+@import './_base.css';
+@import './_utilities.css';
+
+/* 2. Componentes */
+@import './components/_ui-button.css';
+@import './components/_ui-card-badge.css';
+@import './components/_ui-form.css';
+@import './components/_ui-navbar.css';
+@import './components/_ui-modal-acc.css';
+/* (Añadir aquí el resto de componentes como Tooltip) */

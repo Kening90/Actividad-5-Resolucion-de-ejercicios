@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro-UI | Biblioteca de Componentes Estelares</title>
+    <link rel="stylesheet" href="../styles/main.css">
+</head>
+<body>
+
+    <header>
+        <nav class="ui-navbar">
+            <div class="ui-navbar__content">
+                <a href="#inicio" class="ui-navbar__logo">Astro-UI</a>
+                <ul class="ui-navbar__menu" id="nav-menu">
+                    <li class="ui-navbar__item"><a href="#botones" class="ui-navbar__link">Botones</a></li>
+                    <li class="ui-navbar__item"><a href="#tarjetas" class="ui-navbar__link">Tarjetas</a></li>
+                    <li class="ui-navbar__item"><a href="#modal" class="ui-navbar__link">Modal</a></li>
+                    <li class="ui-navbar__item"><a href="#acordeon" class="ui-navbar__link">Acordeón</a></li>
+                </ul>
+                <div class="ui-navbar__toggle" id="nav-toggle">☰</div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="u-container">
+        <h1 class="u-text-center u-mt-lg u-mb-lg">Catálogo de Componentes Astro-UI</h1>
+        
+        <section class="demo-grid">
+            
+            <style>
+                /* Estilos locales para el layout de la demo (uso de CSS Grid) */
+                .demo-grid {
+                    display: grid;
+                    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+                    gap: var(--space-lg);
+                }
+                .demo-section {
+                    background-color: var(--color-surface);
+                    padding: var(--space-lg);
+                    border-radius: var(--radius-default);
+                    min-height: 250px;
+                }
+            </style>
+
+            <div class="demo-section" id="botones">
+                <h2>Botones Estelares</h2>
+                <div class="u-flex" style="gap: var(--space-md); flex-wrap: wrap;">
+                    <button class="ui-button ui-button--primary">Primario</button>
+                    <button class="ui-button ui-button--secondary">Secundario</button>
+                    <button class="ui-button ui-button--primary ui-button--disabled" disabled>Deshabilitado</button>
+                </div>
+            </div>
+
+            <div class="demo-section" id="tarjetas">
+                <h2>Tarjeta de Navegación</h2>
+                <div class="ui-card">
+                    <div class="ui-card__content">
+                        <h3>Misión Beta</h3>
+                        <p class="u-text-subtle">Exploración de la nebulosa Orión. Despliegue de sondas.</p>
+                        <span class="ui-badge ui-badge--success">Activo</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-section" id="modal">
+                <h2>Modal</h2>
+                <a href="#modal-dialog" class="ui-button ui-button--primary">Abrir Modal</a>
+            </div>
+
+            <div class="demo-section" id="acordeon">
+                <h2>Sistema de Acordeón</h2>
+                <div class="ui-accordion">
+                    <div class="ui-accordion__item">
+                        <label class="ui-accordion__header" for="acc1">
+                            ¿Qué es Astro-UI?
+                        </label>
+                        <input type="checkbox" id="acc1" class="ui-accordion__checkbox u-sr-only">
+                        <div class="ui-accordion__content">
+                            <p>Es una biblioteca de componentes reutilizables con CSS avanzado, siguiendo los estándares de diseño de la Universidad.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </section>
+    </main>
+
+    <div id="modal-dialog" class="ui-modal">
+        <div class="ui-modal__overlay">
+            <div class="ui-modal__content">
+                <h2>Alerta de Misión</h2>
+                <p>La conexión con el satélite principal se ha perdido. Revisa el estado de la red.</p>
+                <div style="margin-top: var(--space-lg); text-align: right;">
+                    <a href="#" class="ui-button ui-button--secondary">Cerrar</a>
+                </div>
+                <a href="#" class="ui-modal__close">×</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        document.getElementById('nav-toggle').addEventListener('click', function() {
+            document.getElementById('nav-menu').classList.toggle('ui-navbar__menu--open');
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* ======================================================= */
+/* Archivo: _utilities.css - Clases de ayuda */
+/* ======================================================= */
+
+.u-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-md);
+}
+
+.u-flex {
+    display: flex;
+}
+
+.u-flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.u-text-center {
+    text-align: center;
+}
+
+/* Clases de espaciado rápido */
+.u-mt-lg {
+    margin-top: var(--space-lg);
+}
+
+.u-mb-lg {
+    margin-bottom: var(--space-lg);
+}
+
+/* Para ocultar elementos pero mantenerlos accesibles */
+.u-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}

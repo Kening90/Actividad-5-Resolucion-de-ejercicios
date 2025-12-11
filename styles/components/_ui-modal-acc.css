@@ -1,0 +1,103 @@
+/* ======================================================= */
+/* Archivo: _ui-modal-acc.css - Modal (Animation) y Acordeón (Target) */
+/* ======================================================= */
+
+/* --- 1. Modal de Alerta Celestial --- */
+
+/* La capa de fondo (overlay) */
+.ui-modal__overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: grid; /* Usar CSS Grid para centrado perfecto */
+    place-items: center; /* Centrado vertical y horizontal */
+    opacity: 0;
+    pointer-events: none; /* No interceptar clics */
+    transition: opacity 0.3s ease;
+}
+
+/* Estilo del modal que se activa al abrir */
+.ui-modal:target .ui-modal__overlay {
+    opacity: 1;
+    pointer-events: auto; /* Permitir interacciones */
+}
+
+.ui-modal__content {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-default);
+    width: 90%;
+    max-width: 400px;
+    padding: var(--space-lg);
+    position: relative;
+    /* Aplicar la animación de entrada */
+    animation: fadeInScale 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Keyframes para la animación de entrada */
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.ui-modal__close {
+    position: absolute;
+    top: var(--space-md);
+    right: var(--space-md);
+    text-decoration: none;
+    color: var(--color-text-subtle);
+    font-size: 1.2rem;
+}
+
+/* --- 2. Sistema de Acordeón --- */
+
+.ui-accordion__item {
+    border-bottom: 1px solid var(--color-surface);
+}
+
+.ui-accordion__header {
+    padding: var(--space-md);
+    background-color: var(--color-surface);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.ui-accordion__header:hover {
+    background-color: #2D3748; /* Un tono más claro */
+}
+
+/* Contenido oculto */
+.ui-accordion__content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+    background-color: #1A202C;
+    padding: 0 var(--space-md); 
+}
+
+/* El truco del acordeón: usar un checkbox oculto (usando JS para simplificar, o :target) 
+   Para simplificar el CSS sin JS, necesitarías usar :target o el patrón de checkbox/label. 
+   Usaremos el patrón de checkbox/label (más puro CSS): */
+
+.ui-accordion__checkbox {
+    /* Ocultar el checkbox real */
+    display: none;
+}
+
+/* Cuando el checkbox está checked, selecciona el contenido adyacente */
+.ui-accordion__checkbox:checked + .ui-accordion__content {
+    max-height: 500px; /* Suficiente altura para mostrar contenido */
+    padding: var(--space-md);
+}

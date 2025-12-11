@@ -1,0 +1,49 @@
+/* ======================================================= */
+/* Archivo: _ui-button.css - Botones (Variables, Transiciones, Pseudo-clases) */
+/* ======================================================= */
+
+.ui-button {
+    /* Variables Locales */
+    --btn-bg: var(--color-primary);
+    --btn-text: var(--color-text);
+    --btn-shadow-color: rgba(99, 102, 241, 0.5); /* Sombra basada en primary */
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border: none;
+    border-radius: var(--radius-default);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--btn-text);
+    background-color: var(--btn-bg);
+    cursor: pointer;
+    transition: all 0.3s ease-in-out; 
+    box-shadow: 0 0 0 0 var(--btn-shadow-color); /* Sombra inicial oculta */
+}
+
+/* Estados (Pseudo-clases) */
+.ui-button:hover,
+.ui-button:focus {
+    /* Efecto de 'halo estelar' */
+    box-shadow: 0 0 10px 0 var(--btn-shadow-color), 0 0 20px 0 var(--btn-shadow-color);
+    transform: translateY(-2px); 
+    outline: none; /* Mejorar accesibilidad con outline custom o box-shadow */
+}
+
+/* Modificadores */
+.ui-button--secondary {
+    --btn-bg: var(--color-secondary);
+    --btn-shadow-color: rgba(236, 72, 153, 0.5);
+}
+
+.ui-button--disabled {
+    --btn-bg: #4B5563;
+    --btn-text: #9CA3AF;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+    transform: none;
+}

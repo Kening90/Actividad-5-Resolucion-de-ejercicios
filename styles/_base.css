@@ -1,0 +1,54 @@
+/* ======================================================= */
+/* Archivo: _base.css - Variables, Reset, Tipografía */
+/* ======================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* 1. Variables CSS Globales (Guía de Estilos) */
+:root {
+    /* Colores */
+    --color-primary: #6366F1;   /* Índigo brillante */
+    --color-secondary: #EC4899; /* Fucsia */
+    --color-success: #10B981;
+    --color-danger: #EF4444;
+
+    --color-background: #111827; /* Fondo oscuro (Deep Space) */
+    --color-surface: #1F2937;    /* Superficie (Tarjetas, Modales) */
+    --color-text: #F9FAFB;       /* Texto principal (Luz estelar) */
+    --color-text-subtle: #9CA3AF; /* Texto secundario */
+
+    /* Tipografía */
+    --font-base: 'Inter', sans-serif;
+    --font-size-base: 1rem;
+
+    /* Espaciado */
+    --space-sm: 0.5rem;
+    --space-md: 1rem;
+    --space-lg: 1.5rem;
+
+    /* Bordes y Sombras */
+    --radius-default: 0.375rem; /* 6px */
+    --shadow-surface: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Reset y Estilos Base */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-base);
+    font-size: var(--font-size-base);
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-background);
+    padding-bottom: 50px; /* Espacio para el pie de página */
+}
+
+h1, h2, h3 {
+    margin-bottom: var(--space-md);
+    color: var(--color-text);
+    line-height: 1.2;
+}

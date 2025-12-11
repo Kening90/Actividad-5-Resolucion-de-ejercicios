@@ -1,0 +1,83 @@
+/* ======================================================= */
+/* Archivo: _ui-navbar.css - Navbar Responsivo (Flexbox, Media Queries) */
+/* ======================================================= */
+
+.ui-navbar {
+    background-color: rgba(31, 41, 55, 0.8); /* Surface con opacidad */
+    /* CSS Avanzado: Efecto "Glassmorphism" con backdrop-filter */
+    backdrop-filter: blur(10px); 
+    padding: var(--space-md) var(--space-lg);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.ui-navbar__content {
+    /* Flexbox para la alineación principal */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.ui-navbar__logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    text-decoration: none;
+}
+
+.ui-navbar__menu {
+    /* Flexbox para los elementos del menú */
+    display: flex;
+    list-style: none;
+    gap: var(--space-lg);
+}
+
+.ui-navbar__link {
+    color: var(--color-text-subtle);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.ui-navbar__link:hover {
+    color: var(--color-text);
+}
+
+/* Ocultar botón de menú por defecto en escritorio */
+.ui-navbar__toggle {
+    display: none;
+}
+
+/* Media Query para Diseño Responsive (Móvil) */
+@media (max-width: 768px) {
+    .ui-navbar__toggle {
+        display: block;
+        cursor: pointer;
+        font-size: 1.5rem;
+    }
+
+    .ui-navbar__menu {
+        /* Ocultar el menú por defecto */
+        display: none; 
+        flex-direction: column;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-surface);
+        padding: var(--space-md) 0;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+    }
+
+    .ui-navbar__menu--open {
+        /* Clase añadida con JavaScript para abrir el menú */
+        display: flex;
+    }
+
+    .ui-navbar__item {
+        padding: var(--space-sm) var(--space-lg);
+        text-align: center;
+    }
+}
